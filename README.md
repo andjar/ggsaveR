@@ -1,8 +1,9 @@
 # ggsaveR
 
 <!-- badges: start -->
+[![CRAN status](https://www.r-pkg.org/badges/version/ggsaveR)](https://CRAN.R-project.org/package=ggsaveR)
 [![R-CMD-check](https://github.com/andjar/ggsaveR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/andjar/ggsaveR/actions/workflows/R-CMD-check.yaml)
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- badges: end -->
 
 ggsaveR provides a drop-in replacement for `ggplot2::ggsave()` whose extra
@@ -23,9 +24,13 @@ With no options set, `ggsaveR::ggsave()` behaves exactly like
 
 ## Installation
 
-Install the development version from GitHub:
+Install ggsaveR from CRAN (once accepted) or from GitHub:
 
 ```r
+# From CRAN:
+install.packages("ggsaveR")
+
+# Or the latest version from GitHub:
 # install.packages("pak")
 pak::pak("andjar/ggsaveR")
 ```

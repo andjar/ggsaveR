@@ -1,6 +1,6 @@
 Package: ggsaveR
-Title: A Wrapper for 'ggplot2::ggsave' with Extra Features
-Version: 0.1.0.9000
+Title: Drop-In Replacement for 'ggsave()' from 'ggplot2'
+Version: 0.2.0
 Authors@R: 
     person("Anders Hagen", "Jarmund", , "anders.h.jarmund@ntnu.no", role = c("aut", "cre"))
 Description: A drop-in replacement for 'ggsave()' from 'ggplot2', configured

@@ -66,4 +66,5 @@ head(info$plot_data)
 
 # The plot object itself: only for files you trust
 restored <- read_ggsaveR_data(out, trusted = TRUE)$plot_object
+unlink(out)
 }
