@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>A Wrapper for ggplot2::ggsave with Extra Features • ggsaveR</title>
+<title>Drop-In Replacement for ggsave() from ggplot2 • ggsaveR</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="A Wrapper for ggplot2::ggsave with Extra Features">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Drop-In Replacement for ggsave() from ggplot2">
 <meta name="description" content="A drop-in replacement for ggsave() from ggplot2, configured through global options so that existing scripts need no changes. Saves plots to several formats and sizes at once with consistent file names, protects existing files from being overwritten, writes greyscale and colour vision deficiency versions for checking colour palettes, embeds the code, data and session information in PNG files for reproducibility, and keeps a log of every saved figure.">
 <meta property="og:description" content="A drop-in replacement for ggsave() from ggplot2, configured through global options so that existing scripts need no changes. Saves plots to several formats and sizes at once with consistent file names, protects existing files from being overwritten, writes greyscale and colour vision deficiency versions for checking colour palettes, embeds the code, data and session information in PNG files for reproducibility, and keeps a log of every saved figure.">
 </head>
@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggsaveR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,9 +70,13 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install the development version from GitHub:</p>
+<p>Install ggsaveR from CRAN (once accepted) or from GitHub:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
+<code class="sourceCode R"><span><span class="co"># From CRAN:</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ggsaveR"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Or the latest version from GitHub:</span></span>
+<span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"andjar/ggsaveR"</span><span class="op">)</span></span></code></pre></div>
 <p>The colour vision deficiency simulations use the <a href="https://colorspace.r-forge.r-project.org/" class="external-link">colorspace</a> package, and SVG output needs <a href="https://svglite.r-lib.org/" class="external-link">svglite</a>, as it does in ggplot2.</p>
 </div>
@@ -297,8 +301,9 @@
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
+<li><a href="https://CRAN.R-project.org/package=ggsaveR" class="external-link"><img src="https://www.r-pkg.org/badges/version/ggsaveR" alt="CRAN status"></a></li>
 <li><a href="https://github.com/andjar/ggsaveR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/andjar/ggsaveR/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
-<li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
+<li><a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a></li>
 </ul>
 </div>
 

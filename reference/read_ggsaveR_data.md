@@ -82,7 +82,7 @@ out <- file.path(tempdir(), "embedded.png")
 
 old <- ggsaveR_options(embed_data = TRUE)
 ggsave(out, p, width = 5, height = 4)
-#> Embedded reproducibility data into embedded.png (304.6 Kb)
+#> Embedded reproducibility data into embedded.png (294.3 Kb)
 options(old)
 
 info <- read_ggsaveR_data(out)
@@ -100,4 +100,5 @@ head(info$plot_data)
 
 # The plot object itself: only for files you trust
 restored <- read_ggsaveR_data(out, trusted = TRUE)$plot_object
+unlink(out)
 ```

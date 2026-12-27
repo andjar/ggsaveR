@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsaveR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,9 +39,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="ggsaver-development-version">ggsaveR (development version)<a class="anchor" aria-label="anchor" href="#ggsaver-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.2.0" id="ggsaver-020">ggsaveR 0.2.0<a class="anchor" aria-label="anchor" href="#ggsaver-020"></a></h2>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-0-2-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-2-0"></a></h3>
 <ul><li>Formats of the same device no longer overwrite each other: when two formats would write to the same file, the size is added to the file names, as in <code>plot_120x80mm_300dpi.png</code>. The new option <code>ggsaveR.size_suffix</code> adds the size to every file (<code>TRUE</code>), only on clashes (<code>"auto"</code>, the default) or never (<code>FALSE</code>), and a format can carry its own <code>suffix</code>.</li>
 <li>New option <code>ggsaveR.variants</code> saves greyscale and simulated colour vision deficiency (deutan, protan, tritan) versions of each plot as PNG files. The new function <code><a href="../reference/preview_variants.html">preview_variants()</a></code> shows them side by side for interactive checks. The simulations use the colorspace package.</li>
 <li>New option <code>ggsaveR.dir</code> saves all plots with a relative file name into one folder, created if needed.</li>
@@ -52,7 +52,7 @@
 <code><a href="../reference/ggsave.html">ggsave()</a></code> gains the <code>path</code> argument of <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggplot2::ggsave()</a></code>. Previously it was passed through, so the overwrite checks looked at the wrong location.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<h3 id="breaking-changes-0-2-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-2-0"></a></h3>
 <ul><li>Embedded data are now stored in separate PNG text chunks: the call and session information as plain text, the data as CSV, and only the plot object as a serialized R object. As a result:
 <ul><li>
 <code><a href="../reference/read_ggsaveR_data.html">read_ggsaveR_data()</a></code> restores the plot object only with <code>trusted = TRUE</code>, because unserializing can run arbitrary code. The call, data and session information are always safe to read, also from other languages.</li>
@@ -62,7 +62,7 @@
 </ul></li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-0-2-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-2-0"></a></h3>
 <ul><li>PNG files with metadata (<code>ggsaveR.creator</code> or <code>ggsaveR.embed_data</code>) are now rendered by <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggplot2::ggsave()</a></code> itself and are pixel-identical to files saved without metadata. Previously <code>scale</code>, <code>limitsize</code>, string values of <code>dpi</code> (such as <code>"retina"</code>) and the plot’s own background were ignored or failed, the default size was 7 x 7 in rather than the size of the current device, and the resolution was not recorded in the file.</li>
 <li>An argument given both in the <code><a href="../reference/ggsave.html">ggsave()</a></code> call and in <code>ggsaveR.formats</code> (e.g. <code>width</code>) no longer fails with “matched by multiple actual arguments”. The value in the format is used.</li>
 <li>
@@ -73,7 +73,7 @@
 <li>When <code><a href="../reference/ggsave.html">ggsave()</a></code> is called through <code><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call()</a></code>, the recorded call is <code>&lt;plot object&gt;</code> rather than the deparsed plot object.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="other-improvements-development-version">Other improvements<a class="anchor" aria-label="anchor" href="#other-improvements-development-version"></a></h3>
+<h3 id="other-improvements-0-2-0">Other improvements<a class="anchor" aria-label="anchor" href="#other-improvements-0-2-0"></a></h3>
 <ul><li>ggsaveR now attaches ggplot2 (it is in <code>Depends</code>), so its <code><a href="../reference/ggsave.html">ggsave()</a></code> masks the original whatever the order of the <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library()</a></code> calls. Previously, calling <code><a href="https://ggplot2.tidyverse.org" class="external-link">library(ggplot2)</a></code> after <code><a href="https://andjar.github.io/ggsaveR/">library(ggsaveR)</a></code> silently disabled all enhancements.</li>
 <li>
 <code>ggsaveR.formats</code> can be a character vector of devices, e.g. <code>c("png", "pdf")</code>.</li>

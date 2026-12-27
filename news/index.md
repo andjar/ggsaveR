@@ -1,6 +1,6 @@
 # Changelog
 
-## ggsaveR (development version)
+## ggsaveR 0.2.0
 
 ### New features
 

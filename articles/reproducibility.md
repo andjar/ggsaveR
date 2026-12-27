@@ -36,7 +36,7 @@ ggsave(
     geom_point(),
   width = 6, height = 4
 )
-#> Embedded reproducibility data into versicolor-virginica.png (140.9 Kb)
+#> Embedded reproducibility data into versicolor-virginica.png (134.6 Kb)
 options(old)
 ```
 

@@ -23,10 +23,14 @@ behaves exactly like
 
 ## Installation
 
-Install the development version from GitHub:
+Install ggsaveR from CRAN (once accepted) or from GitHub:
 
 ``` r
 
+# From CRAN:
+install.packages("ggsaveR")
+
+# Or the latest version from GitHub:
 # install.packages("pak")
 pak::pak("andjar/ggsaveR")
 ```
