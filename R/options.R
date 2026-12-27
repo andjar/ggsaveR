@@ -6,17 +6,18 @@ option_names <- c(
   "embed_data", "embed_metadata", "embed_max_size", "creator", "log"
 )
 
+default_options <- list(
+  # Match ggplot2::ggsave() unless the user asks for something else
+  ggsaveR.overwrite_action = "overwrite",
+  ggsaveR.size_suffix = "auto",
+  ggsaveR.embed_data = FALSE,
+  ggsaveR.embed_metadata = embed_parts,
+  ggsaveR.embed_max_size = 5e6
+)
+
 .onLoad <- function(libname, pkgname) {
-  defaults <- list(
-    # Match ggplot2::ggsave() unless the user asks for something else
-    ggsaveR.overwrite_action = "overwrite",
-    ggsaveR.size_suffix = "auto",
-    ggsaveR.embed_data = FALSE,
-    ggsaveR.embed_metadata = embed_parts,
-    ggsaveR.embed_max_size = 5e6
-  )
-  toset <- !(names(defaults) %in% names(options()))
-  if (any(toset)) options(defaults[toset])
+  toset <- !(names(default_options) %in% names(options()))
+  if (any(toset)) options(default_options[toset])
   invisible()
 }
 
@@ -76,6 +77,8 @@ ggsaveR_options <- function(formats, size_suffix, dir, overwrite_action, variant
   # Evaluate the supplied arguments in the caller, keeping explicit NULLs
   values <- mget(names(given), envir = environment())
   new <- stats::setNames(values, paste0("ggsaveR.", names(given)))
+  reset <- vapply(new, is.null, logical(1)) & names(new) %in% names(default_options)
+  new[reset] <- default_options[names(new)[reset]]
 
   old <- options(new)
   tryCatch(get_options(), error = function(e) {

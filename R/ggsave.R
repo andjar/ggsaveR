@@ -90,6 +90,7 @@
 #'
 #' # Bypass all options for one call
 #' ggsave(out, p, width = 5, height = 4, guard = TRUE)
+#' unlink(list.files(tempdir(), "^mtcars", full.names = TRUE))
 #' @export
 ggsave <- function(filename, plot = last_plot(), device = NULL, path = NULL, ...,
                    guard = FALSE) {

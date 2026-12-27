@@ -59,10 +59,10 @@ data_as_csv <- function(plot) {
     return(NULL)
   }
   tryCatch({
-    con <- textConnection("lines", "w", local = TRUE)
+    con <- textConnection(NULL, "w")
     on.exit(close(con))
     utils::write.csv(as.data.frame(plot$data), con, row.names = FALSE)
-    paste(lines, collapse = "\n")
+    paste(textConnectionValue(con), collapse = "\n")
   }, error = function(e) {
     warning("The plot data could not be written as CSV and were not embedded: ",
             conditionMessage(e), call. = FALSE)
@@ -122,6 +122,7 @@ data_as_csv <- function(plot) {
 #'
 #' # The plot object itself: only for files you trust
 #' restored <- read_ggsaveR_data(out, trusted = TRUE)$plot_object
+#' unlink(out)
 #' @export
 read_ggsaveR_data <- function(path, trusted = FALSE) {
   if (!is_string(path)) {

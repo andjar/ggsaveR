@@ -123,6 +123,7 @@ options(old)
 
 # Bypass all options for one call
 ggsave(out, p, width = 5, height = 4, guard = TRUE)
+unlink(list.files(tempdir(), "^mtcars", full.names = TRUE))
 }
 \seealso{
 \code{\link[=ggsaveR_options]{ggsaveR_options()}} for all options, \code{\link[=read_ggsaveR_data]{read_ggsaveR_data()}} to read

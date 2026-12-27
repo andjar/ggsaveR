@@ -18,9 +18,15 @@ test_that("ggsaveR_options() validates and leaves options unchanged on error", {
 })
 
 test_that("ggsaveR_options() can reset an option with NULL", {
-  local_test_env(ggsaveR.creator = "Me")
-  ggsaveR_options(creator = NULL)
+  local_test_env(
+    ggsaveR.creator = "Me",
+    ggsaveR.overwrite_action = "stop",
+    ggsaveR.embed_metadata = "call"
+  )
+  ggsaveR_options(creator = NULL, overwrite_action = NULL, embed_metadata = NULL)
   expect_null(getOption("ggsaveR.creator"))
+  expect_equal(getOption("ggsaveR.overwrite_action"), "overwrite")
+  expect_equal(getOption("ggsaveR.embed_metadata"), c("plot", "data", "session_info", "call"))
 })
 
 test_that("ggsaveR_options() without arguments lists all options", {
